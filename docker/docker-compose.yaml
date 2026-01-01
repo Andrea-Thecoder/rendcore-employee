@@ -1,0 +1,29 @@
+services:
+  rendcore_employeer_db:
+    image: postgres:17.2
+    container_name: rendcore_employee_db
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=rendcore_employee_db
+      - POSTGRES_USER=rendcore_employee
+      - POSTGRES_PASSWORD=rendcore_employee
+    volumes:
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - rendcore_network_employee
+
+  rendcore_employee_email:
+    image: rnwood/smtp4dev:latest
+    container_name: smtp4dev_employee
+    ports:
+      - "1026:25"
+      - "2501:80"
+    environment:
+      - TZ=Europe/Rome
+    networks:
+      - rendcore_network_employee
+
+networks:
+  rendcore_network_employee:
+    driver: bridge

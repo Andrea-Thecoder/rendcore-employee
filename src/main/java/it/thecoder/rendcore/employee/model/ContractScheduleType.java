@@ -1,0 +1,27 @@
+package it.thecoder.rendcore.employee.model;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@Entity
+@Table(name = "contract_schedule_type")
+
+public class ContractScheduleType extends BaseTypeModel  {
+
+    @Column(nullable = false)
+    private Integer weeklyHours;
+
+    @Column(length = 30)
+    private String shiftType;
+}
