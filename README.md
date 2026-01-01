@@ -2,7 +2,7 @@
 **Rendcore employee** è un applicativo backend del sistema **Rendcore**  dedicato alla **gestione dei dipendenti e delle  
 loro informazioni contrattuali**.
 
-Fornisce API REST che consentono di:
+Applicativo consente di :
 
 - registrare e aggiornare i dati dei dipendenti,
 - archiviare o eliminare record secondo le regole aziendali e di conformità,
