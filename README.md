@@ -1,126 +1,157 @@
-# rendcore-backend
 
-## Analisi della richiesta
+**Rendcore employee** è un applicativo backend del sistema **Rendcore**  dedicato alla **gestione dei dipendenti e delle  
+loro informazioni contrattuali**.
 
-Di seguito è riportata la descrizione della richiesta formulata dall’azienda e l’analisi preliminare svolta al fine di
-soddisfare le specifiche progettuali assegnate.
+Fornisce API REST che consentono di:
 
-### Richiesta
-
-L’azienda X ha richiesto lo sviluppo di un applicativo backend finalizzato alla gestione del budget aziendale.
-Il sistema dovrà consentire la registrazione e la gestione delle entrate, delle uscite strutturate e delle richieste di
-spesa aggiuntiva.
-Per ulteriori dettagli, si rimanda al paragrafo [Rendcore – Applicativo Budget](#rendcore---applicativo-budget).
-
-Inoltre, l’azienda ha richiesto la realizzazione di un secondo applicativo destinato alla gestione dei dipendenti.
-I dettagli relativi a tale componente sono illustrati nel
-paragrafo [Rendcore – Applicativo Dipendenti](#rendcore---applicativo-dipendenti).
-
-Infine l'azienda richiede un livello di sicurezza tramite il login, con visibilità in base ai ruoli, e integrazione di
-sicurezza avanzata.
-
-#### Dettagli della richiesta
-
-##### Rendcore - Applicativo Budget
-
-L’applicativo **Rendcore – Budget** ha l’obiettivo di consentire la registrazione, la gestione e il monitoraggio delle
-voci di bilancio aziendale, sia in entrata che in uscita.
-
-###### Funzionalità principali
-
-- Inserimento di nuove voci di budget, specificando:
-    - la tipologia (**entrata** o **uscita**);
-    - la natura (**strutturale** o **occasionale**);
-    - l’importo e la descrizione della voce.
-- Modifica delle voci non ancora approvate.
-- Eliminazione delle voci non approvate.
-- Visualizzazione delle voci registrate con possibilità di applicare **filtri dinamici** (per tipologia, stato, periodo,
-  importo, ecc.).
-
-###### Gestione degli stati e tipologie
-
-Il sistema dovrà gestire una serie di **liste di stato** (*tipologiche*) predefinite, utilizzate per classificare e
-monitorare l’avanzamento di ciascuna voce di budget.  
-A titolo esemplificativo, gli stati potranno includere:
-
-- Entrata / Uscita
-- Programmato
-- Strutturale
-- Approvato / In attesa di approvazione / Rifiutato
-
-Tali tipologie saranno configurabili e potranno essere aggiornate in base alle esigenze aziendali.
-
-##### Rendcore - Applicativo Dipendenti
-L’applicativo **Rendcore – Dipendenti** ha l’obiettivo di consentire la gestione completa del personale aziendale,
-garantendo la corretta registrazione, modifica e consultazione dei dati anagrafici e contrattuali di ciascun dipendente.
-
-###### Funzionalità principali
-
-- Inserimento di nuovi dipendenti nel sistema, con registrazione delle informazioni personali e aziendali.
-- Modifica dei dati di posizione interna e contrattuali già presenti.
-- Archiviazione dei record relativi a dipendenti non più attivi.
-- -Eliminazione dei record dei dipendenti non più attivi in conformità alle regole della GDPR.
-- Visualizzazione dell’elenco completo del personale, con possibilità di applicare **filtri di ricerca** (per ruolo,
-  reparto, livello, tipo di contratto, stato occupazionale, ecc.).
-- Collegamento con l’applicativo **Rendcore – Budget** per l’associazione delle richieste di spesa ai relativi richiedenti
-  (dipendenti o responsabili).
-
-###### Struttura dei dati gestiti
-
-Per ciascun dipendente il sistema dovrà memorizzare:
-- **Anagrafica personale:** nome, cognome, codice fiscale, recapiti, data di nascita.
-- **Anagrafica aziendale:** ruolo, livello interno, tipologia di contratto, RAL (Retribuzione Annua Lorda), reparto di appartenenza e stato (attivo/non attivo).
-- **Relazioni funzionali:** eventuali collegamenti con altri moduli (es. richieste di spesa nel modulo Budget).
-
-###### Requisiti aggiuntivi
-
-Il sistema dovrà garantire:
-- la **riservatezza dei dati** attraverso opportune politiche di accesso basate sui ruoli;
-- la **tracciabilità delle modifiche** ai dati dei dipendenti;
-- la possibilità di integrazione con moduli futuri relativi alla gestione delle presenze o della formazione.
+- registrare e aggiornare i dati dei dipendenti,
+- archiviare o eliminare record secondo le regole aziendali e di conformità,
+- filtrare e consultare il personale,
+- supportare l’integrazione con altri applicativi del sistema **Rendcore** (es. **rendcore budget**).
 
 
-#### Analisi Tecnica
+--- 
 
-#### Architettura generale
-Il sistema richiesto **rendcore-backend** sarà sviluppato come applicativo **RESTful** basato su architettura **client-server** 
+### 1. Configurazione Dettagliata
 
-L’applicativo sarà composto da due moduli principali:
-- **Modulo Budget**
-- **Modulo Dipendenti**
+---
 
-Lo Stack tecnologico per entrambi i moduli è il seguente: 
-- Java 21
-- Quarkus 3.29
-- PostgreSQL 17
-- Docker
+#### **Setup del Database in Locale**
 
-#### Struttura dei moduli
-
-- **Modulo Budget**  
-  Gestisce tutte le voci di bilancio (entrate, uscite, richieste di spesa).  
-  Interagisce con il database per creare, modificare, eliminare e filtrare le transazioni.
-
-- **Modulo Dipendenti**  
-  Gestisce i dati anagrafici e contrattuali dei dipendenti.  
-  Fornisce le informazioni necessarie per associare una richiesta di spesa al dipendente richiedente.
-
-Entrambi i moduli saranno esposti tramite API REST e utilizzeranno un livello comune di autenticazione e validazione.
-
-#### Struttura del database
-Vedi documento apposito (WIP).
-
-### Sicurezza
-
-Il sistema implementerà un **meccanismo di autenticazione e autorizzazione basato su JWT (JSON Web Token)**.  
-L’accesso alle API sarà regolato da **ruoli utente** (es. Amministratore, Responsabile, Dipendente), ognuno con diversi livelli di permessi.
-
-- Tutte le richieste API richiederanno un token valido.
-- Gli utenti potranno accedere solo alle funzioni consentite dal proprio ruolo.
-- I dati sensibili saranno cifrati a livello di database dove necessario.
-
-## Vincoli e dipendenze
-
-Il **modulo Budget** dipende dal **modulo Dipendenti** per il recupero delle informazioni relative al personale aziendale necessario all’associazione delle voci di spesa ai rispettivi richiedenti.
+**Tipo di database:** PostgreSQL 17.2  
+**Porta:** ```5431``` (host) → ```5432``` (container)  
+**Avviamento del database:** vedi sezione **Avviamento dell'applicativo**.
+**Migrazione:** All'avvio del database viene eseguito il file ```init-db.sql```. All'avvio dell'applicativo viene seguita la migrazione per popolare lo schema automaticamente tramite ***flyway*** .
 
 
+#### **Mapping delle porte**
+
+Per questo applicativo verranno utilizzate le seguenti porte:
+
+- **rendcore-employee ***(backend)*****:
+    - Ambiente **Dev** : ```8070```
+    - Ambiente **Test** : ```8071```
+
+- ***Port forwarding dei container docker***:
+    - **PostgreSQL** utilizza: ```5431``` (mappata alla porta ```5432``` del container)
+    - **Smtp4dev** utilizza:
+        - protocollo SMTP utilizza: ```1025``` (mappata alla porta ```25``` del container)
+        - Interfaccia web, UI: ```2501``` (mappata alla porta  ```80``` del container)
+
+
+#### **Configurazione SMTP**
+Attualmente SMTP non viene utilizzato, maggiori informazioni verranno rilasciate quando l'applicativo utilizzerà SMTP.
+
+
+---
+### 2. **Struttura del Progetto**
+
+---
+
+
+#### rendcore-employee **Backend***
+
+Panoramica delle directory principali dell'applicativo:
+
+- **`/docker-compose`**: Contiene tutti i file necessari per l'avvio dei container Docker e la loro inizializzazione per far partire il progetto in locale.
+- **`/resources/dbinit/postgres`**: Contiene tutti i file `.sql` necessari a ***Flyway*** per effettuare la migrazione del database all’avvio dell'applicativo.
+- **`/java/.../api`**: Contiene le classi `resource` che espongono gli endpoint dell'applicativo.
+- **`/java/.../config`**: Contiene le classi di configurazione aggiuntiva dell'applicativo.
+- **`/java/.../dto`**: Contiene i `Data Transfer Object` utilizzati per lo scambio dati tra i componenti.
+- **`/java/.../exception`**: Contiene le classi che definiscono le `ServiceException` personalizzate per la gestione delle eccezioni.
+- **`/java/.../model`**: Contiene le classi che definiscono le `entity` del database e dell'applicativo.
+- `/java/.../security`: Contiene le classi per la gestione della sicurezza e dell'ispezione del **JWT** (`Json Web Token`).
+- **`/java/.../service`**: Contiene le classi che gestiscono la logica di business dell'applicativo.
+- **`/java/.../utils`**: Contiene le classi di utilità dell'applicativo.
+
+
+---
+
+### 3. **Avvio in ambiente locale**
+
+---
+
+#### **rendcore-employee *Backend***
+
+Per avviare l'applicativo **rendcore-employee**  utilizzare il terminale e posizionarsi nella root della cartella dell'applicativo (`backend`):
+##### **Docker**
+Utilizzando il terminale posizionarsi nella cartella `docker-compose`  ed eseguire il comando :
+```bash
+docker compose up -d
+```
+
+##### **Applicativo backend**
+
+Utilizzando il terminale posizionarsi nella root della cartella progetto ed eseguire il comando:
+
+```bash
+./mvnw quarkus:dev
+```
+
+---
+
+### 4. **API Documentation**
+La documentazione inerente alle API è presente nello `Swagger UI`.
+Esso è raggiungibile, una volta avviato l'applicativo backend, premendo il tasto *d* mentre ci si trova nel suo terminale oppure al seguente link  [Swagger UI](http://localhost:8070/api/v1/rendcore-employee/q/dev-ui/quarkus-smallrye-openapi/swagger-ui)
+
+#### Health Check
+Il progetto include dei health check per verificare lo stato dei servizi:
+
+- Sono configurati all’interno del **`docker-compose.yml`**.,
+- Sono definiti anche nelle proprietà del backend, all’interno di **`application.properties`**, con root path `/api/v1/health`.
+
+
+---
+
+###  5. **Integrazione con sistemi esterni**
+
+L’applicativo  riceve interrogazioni da sistemi terzi, come descritto di seguito:
+
+#### Sistemi esterni chiamanti
+
+- **rendcore-budget**  
+  Interroga l’applicativo per il recupero di alcune informazioni di base del profilo di uno specifico dipendente. Esso avviene tramite la `Resource` **EmployeeIntegrationResource** .
+
+---
+
+### 6. **Testing**
+
+L'applicativo è già configurato per supportare `SonarQube` e `Jacoco`.
+#### **rendcore-employee Test**
+
+Posizionarsi nella root dell'applicativo da un terminale ed eseguire il comando:
+```bash
+mvn clean verify
+```
+Il report generato da `Jacoco` sarà disponibile in:
+`/target/site/jacoco/index.html`
+
+##### **Analisi con SonarQube**
+
+Per eseguire l’analisi con `SonarQube`:
+
+1. Aprire il file `pom.xml` e inserire i valori corretti per le seguenti voci:
+   ```bash
+	<sonar.host.url>URL_DI_SONARQUBE</sonar.host.url>  
+	<sonar.projectKey>PROJECT_KEY</sonar.projectKey>
+	```
+
+2. Utilizzare il comando fornito direttamente dalla console di `SonarQube` nel terminale dell'applicativo.  
+
+**Nota**: assicurarsi di essere posizionati nella root del progetto quando si esegue il comando.
+
+**Risposte** :Nel terminale, i test possono restituire uno dei seguenti messaggi:
+```
+BUILD FAILURE <- In caso di fallimento dei test
+BUILD SUCCESS <- In caso di successo dei test
+```
+
+In entrambi i casi, sarà possibile visualizzare un resoconto dettagliato nel terminale, simile al seguente:
+
+```
+Tests run: N, Failures: K, Errors: Q, Skipped: X
+```
+
+Stato attuale del test `sonarqube` , rilevato il giorno 01/01/2026 .
+
+![SonarQube analysis result](sonarqube-response-pics/rendcore-sonarqube-01_01_26.png)
