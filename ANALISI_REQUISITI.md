@@ -113,6 +113,7 @@ Vedi documento apposito (WIP).
 ### Sicurezza
 
 Il sistema implementerà un **meccanismo di autenticazione e autorizzazione basato su JWT (JSON Web Token)**.  
+Si valuta l'utilizzo di Keycloak per un livello maggiore di sicurezza.
 L’accesso alle API sarà regolato da **ruoli utente** (es. Amministratore, Responsabile, Dipendente), ognuno con diversi livelli di permessi.
 
 - Tutte le richieste API richiederanno un token valido.
