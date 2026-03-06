@@ -37,7 +37,7 @@ Per questo applicativo verranno utilizzate le seguenti porte:
 - ***Port forwarding dei container docker***:
     - **PostgreSQL** utilizza: ```5431``` (mappata alla porta ```5432``` del container)
     - **Smtp4dev** utilizza:
-        - protocollo SMTP utilizza: ```1025``` (mappata alla porta ```25``` del container)
+        - protocollo SMTP utilizza: ```1026``` (mappata alla porta ```25``` del container)
         - Interfaccia web, UI: ```2501``` (mappata alla porta  ```80``` del container)
 
 
